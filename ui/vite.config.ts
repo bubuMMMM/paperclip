@@ -12,11 +12,20 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    host: true,
     proxy: {
       "/api": {
-        target: "http://localhost:3100",
+        target: process.env.VITE_API_URL || "http://localhost:3100",
         ws: true,
+        changeOrigin: true,
       },
     },
+  },
+  // Optimizations for monorepo workspace dependencies
+  optimizeDeps: {
+    include: [
+      "@paperclipai/shared",
+      "@paperclipai/adapter-utils",
+    ],
   },
 });
